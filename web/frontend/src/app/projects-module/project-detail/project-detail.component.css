@@ -1,0 +1,124 @@
+.project {
+  position: absolute;
+  top: 150px;
+  left: 100px;
+  height: 600px;
+  width: 600px;
+  background: #CDE8E5;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.sentence {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #333;
+  background-color: transparent;
+  border: none;
+  max-width: 480px;
+}
+
+.navigation-project{
+  font-size: 16px;
+}
+
+h4 {
+  font-size: 18px;
+  font-weight: bold;
+  color: #7AB2B2;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  position: relative;
+}
+
+.buttonDelete {
+  position: absolute;
+  right: 10px;
+}
+
+.buttonEdit {
+  position: absolute;
+  right: 50px;
+}
+
+
+
+.project-edit {
+  position: absolute;
+  top: 150px;
+  left: 800px;
+  height: 600px;
+  width: 40%;
+  background: #effafd;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.button {
+  width: 30px;
+  height: 30px;
+}
+
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.popup {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  border: none;
+  text-align: center;
+}
+
+.buttons {
+  margin: 7px;
+  margin-top: 15px;
+}
+
+
+.message-center{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  text-align: center;
+  padding: 0.5rem;
+  line-height: 1.4;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.buttonGoTo {
+  height: 65px;
+  width: 65px;
+}

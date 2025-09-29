@@ -1,0 +1,214 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #EEF7FF;
+
+}
+
+.content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+input::placeholder, textarea::placeholder {
+  font-style: italic;
+  color: #A9A9A9;
+  opacity: 0.7;
+}
+
+.buttonAdd {
+  border: none;
+  height: 45px;
+  width: 45px;
+  cursor: pointer;
+  background: url('./assets/images/plus-icon.png') no-repeat center center;
+  background-size: contain;
+}
+
+.buttonAdd:hover {
+  background: url('./assets/images/plus-icon-hover.png') no-repeat center center;
+  background-size: contain;
+}
+
+.buttonDelete {
+  border: none;
+  height: 45px;
+  width: 45px;
+  cursor: pointer;
+  background: url('./assets/images/bin-delete.png') no-repeat center center;
+  background-size: contain;
+}
+
+.buttonDelete:hover {
+  background: url('./assets/images/bin-delete-hover.png') no-repeat center center;
+  background-size: contain;
+}
+
+.buttonEdit {
+  border: none;
+  height: 45px;
+  width: 45px;
+  cursor: pointer;
+  background: url('./assets/images/edit.png') no-repeat center center;
+  background-size: contain;
+}
+
+.buttonEdit:hover {
+  background: url('./assets/images/edit-hover.png') no-repeat center center;
+  background-size: contain;
+}
+
+.buttonSlideIn {
+  border: none;
+  height: 150px;
+  width: 140px;
+  cursor: pointer;
+  background: url('./assets/images/DoD-slide-button.png') no-repeat center center;
+  background-size: contain;
+}
+
+.buttonSlideIn:hover {
+  background: url('./assets/images/DoD-slide-button-hover.png') no-repeat center center;
+  background-size: contain;
+}
+
+.buttonClose {
+  border: none;
+  height: 45px;
+  width: 45px;
+  cursor: pointer;
+  background: url('./assets/images/close.png') no-repeat center center;
+  background-size: contain;
+}
+
+.buttonCopy {
+  border: none;
+  height: 45px;
+  width: 45px;
+  cursor: pointer;
+  background: url('./assets/images/copy.png') no-repeat center center;
+  background-size: contain;
+}
+
+.buttonCopy:hover {
+  background: url('./assets/images/copy-hover.png') no-repeat center center;
+  background-size: contain;
+}
+
+
+.buttonLogOut {
+  border: none;
+  height: 45px;
+  width: 45px;
+  cursor: pointer;
+  background: url('./assets/images/log-out.png') no-repeat center center;
+  background-size: contain;
+}
+
+.buttonLogOut:hover {
+  background: url('./assets/images/log-out-hover.png') no-repeat center center;
+  background-size: contain;
+}
+
+.buttonSettings {
+  border: none;
+  height: 45px;
+  width: 45px;
+  cursor: pointer;
+  background: url('./assets/images/settings.png') no-repeat center center;
+  background-size: contain;
+}
+
+.buttonSettings:hover {
+  background: url('./assets/images/settings-hover.png') no-repeat center center;
+  background-size: contain;
+}
+
+.logo {
+  border: none;
+  height: 45px;
+  width: 45px;
+  cursor: pointer;
+  background: url('./assets/images/DoDone.png') no-repeat center center;
+  background-size: contain;
+}
+
+.navigation-project {
+  position: absolute;
+  top: 10px;
+  left: 300px;
+  padding: 1.5rem;
+  font-size: 20px;
+}
+
+h4 {
+  font-size: 18px;
+  font-weight: bold;
+  color: #7AB2B2;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+
+h5 {
+  font-size: 16px;
+  font-weight: bold;
+  color: #7AB2B2;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.buttonSave {
+  border: none;
+  height: 45px;
+  width: 45px;
+  cursor: pointer;
+  background: url('./assets/images/save.png') no-repeat center center;
+  background-size: contain;
+}
+
+.buttonSave:hover {
+  background: url('./assets/images/save-hover.png') no-repeat center center;
+  background-size: contain;
+}
+
+.buttonGoTo {
+  border: none;
+  height: 45px;
+  width: 45px;
+  cursor: pointer;
+  background: url('./assets/images/goto.png') no-repeat center center;
+  background-size: contain;
+}
+
+.buttonGoTo:hover {
+  background: url('./assets/images/goto-hover.png') no-repeat center center;
+  background-size: contain;
+}
+
+.custom-tooltip {
+  background-color: white !important;
+  color: black !important;
+  padding: 8px;
+  font-size: 14px;
+  z-index: 8000;
+  border-radius: 8px;
+}
+
+::ng-deep .mat-tooltip.matTooltipTallHeaderCell {
+  position: relative;
+  right: -100rem;
+  top: -50rem;
+}

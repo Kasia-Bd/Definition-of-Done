@@ -1,0 +1,18 @@
+<div class="navbar-logo">
+  <div class="logo">
+  </div>
+  Definition of Done
+</div>
+
+<nav class="navbar" *ngIf="!isLoginPage()">
+
+  <button class="nav-button" [ngClass]="{'active': currentRoute.includes('projects/detail/')}"  *ngIf="!isProjectsPage()" (click)="navigateToDoD()">Current Definition of Done</button>
+
+  <button class="nav-button" [ngClass]="{'active': currentRoute === '/home'}" *ngIf="!isProjectsPage()" (click)="navigateTo('home')">Catalog</button>
+
+  <button class="nav-button" [ngClass]="{'active': currentRoute === '/projects'}" *ngIf="!isProjectsPage()" (click)="navigateTo('projects')">Projects</button>
+
+  <button class="nav-button" (click)="logOut()">Logout</button>
+
+  <button class="nav-button" (click)="settings()">Settings</button>
+</nav>

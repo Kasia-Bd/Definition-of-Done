@@ -1,0 +1,15 @@
+<div class="projects">
+  <div class="grid-container">
+    <div class="activeProjectItem addItemProject">
+      <input class="input" [(ngModel)]="newProjectName"/>
+      <button class="button" (click)="addProject()">Create Project</button>
+    </div>
+    <div class="activeProjectItem" (click)="navigateTo(project.activeProjectId)" *ngFor="let project of activeProjects">
+      <h5>{{ project.activeProjectName }}</h5>
+      <button class="buttonDelete" type="button" (click)="onClickDelete($event, project.activeProjectId)">
+      </button>
+      <button class="buttonCopy" type="button" (click)="onClickCopy($event, project.activeProjectId)">
+      </button>
+    </div>
+  </div>
+</div>

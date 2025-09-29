@@ -1,0 +1,44 @@
+<div class="navigation-project" *ngIf="projectName">
+  Projects > {{  projectName }} > Definition of Done
+</div>
+
+<div class="overlay" *ngIf="showSaveConfirmation">
+  <div class="popup">
+    <h3>Do you want to save changes?</h3>
+    <div class="buttons">
+      <button (click)="confirmSave()">Yes</button>
+      <button (click)="cancelSave()">No</button>
+    </div>
+  </div>
+</div>
+
+<div class="project">
+  <p class="message-center" *ngIf="sentenceChosenList.length === 0">
+    You don't have any items on your list.</p>
+  <h4 *ngIf="sentenceChosenList.length > 0">Your Definition of Done</h4>
+  <div *ngFor="let sentence of sentenceChosenList">
+    <div class="preview-header">
+        <div class="sentence">
+          <p><b>[{{sentence.sentenceId}}]</b>  {{ sentence.content }}</p>
+        </div>
+        <button class="button buttonDelete" type="button" (click)="onClickDelete(sentence.sentenceChosenId)">
+        </button>
+        <button class="button buttonEdit" type="button" (click)="onClickEdit(sentence.sentenceChosenId)">
+        </button>
+    </div>
+
+  </div>
+</div>
+<div class="project-edit">
+  <div *ngIf="isEditMode">
+    <app-sentence-detail (editCompleted)="onEditCompleted()"  [sentenceChosenId]="sentenceChosen?.sentenceChosenId" [sentence]="sentenceCurrEdit" [isUpdateMode]="true" [processedParts]="sentenceChosen?.jsonContent"></app-sentence-detail>
+  </div>
+  <div class="message-center" *ngIf="sentenceChosenList.length === 0">
+    <p>Go to catalog<br/></p>
+    <button class="button buttonGoTo" type="button" (click)="onClickNavigateToCatalog()">
+    </button>
+  </div>
+  <div class="message-center" *ngIf="!isEditMode && sentenceChosenList.length > 0">
+    <p>Click on edit to change your DoD items!</p>
+  </div>
+</div>

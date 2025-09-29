@@ -1,0 +1,78 @@
+<div class="home-layout">
+  <div class="DoDbutton">
+    <button class="button buttonSlideIn" (click)="toggleSideBar()">
+    </button>
+  </div>
+
+  <div class="navigation-project" *ngIf="activeProjectName">
+    Projects > {{  activeProjectName.name }} > Catalog
+  </div>
+
+  <div class="dod-sidebar" [ngClass]="{'open': isSidebarOpen}">
+    <button class="button buttonClose" (click)="toggleSideBar()">
+    </button>
+    <h4>Your Definition of Done</h4>
+
+    <div *ngFor="let sentence of sentenceChosenList">
+      <div class="dod-item">
+        <p>{{ sentence.content }}</p>
+        <button class="button buttonDelete" type="button" (click)="onClickDelete(sentence.sentenceChosenId)">
+        </button>
+        <button class="button buttonEdit" type="button" (click)="onClickEdit(sentence.sentenceChosenId)">
+        </button>
+
+        <div *ngIf="isEditMode && mySentenceId === sentence.sentenceId">
+          <app-sentence-detail (editCompleted)="onEditCompleted()" [sentenceChosenId]="sentenceChosen?.sentenceChosenId" [sentence]="sentenceCurrEdit" [isUpdateMode]="true" [processedParts]="sentenceChosen?.jsonContent"></app-sentence-detail>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="overlay" *ngIf="isSidebarOpen" (click)="toggleSideBar()">
+  </div>
+
+
+
+  <div class="search">
+    <input type="text" (input)="onSearchInput($event)" placeholder="Search ... " id="searchInput" />
+  </div>
+  <div class="dropdown-search">
+    <select id="dropdown" [(ngModel)]="selectedOption">
+      <option value="category">Category</option>
+      <option value="subcategory">Subcategory</option>
+    </select>
+  </div>
+  <div class="sidebar">
+    <nav>
+      <ul>
+        <ng-container *ngFor="let c of filteredCategories">
+          <li class="categoryItem" (click)="toggleSublist(c.categoryName)">
+            {{ c.categoryName }}
+          </li>
+          <div *ngIf="c.isActive && c.subcategories.length > 0" class="sublist">
+                <div *ngFor="let sub of c.subcategories"
+                     (click)="loadSentencesForSubcategory(sub.subCategoryName)"
+                     class="subCategoryItem"
+                     [ngClass]="{ 'active': selectedSubcategory === sub.subCategoryName }"
+                >{{ sub.subCategoryName }}</div>
+          </div>
+        </ng-container>
+      </ul>
+    </nav>
+  </div>
+  <div class="DoDitems">
+    <div class="DoDitemWithoutTemplate" *ngIf="sentencesForSubcategory.length === 0">
+      <p>Create your first Definition of Done item! Choose from categories on the left or create without template.</p>
+      <div class="dod-input-box">
+        <input type="text" [placeholder]="placeholderInputText" [(ngModel)]="inputTextWithoutTemplate" style="width: 600px;"/>
+        <button class="button buttonAdd" (click)="addSentenceToProjectWithoutTemplate()"></button>
+      </div>
+    </div>
+    <ul *ngIf="sentencesForSubcategory.length > 0">
+      <li *ngFor="let s of sentencesForSubcategory">
+        <app-sentence-detail [isUpdateMode]="false" [sentence]="s"></app-sentence-detail>
+      </li>
+    </ul>
+  </div>
+</div>

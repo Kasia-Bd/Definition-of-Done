@@ -1,0 +1,275 @@
+/* General Wrapper for Select */
+.select-wrapper {
+  position: relative;
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  margin-right: 10px;
+  font-size: 12px;
+}
+
+select {
+  width: 100%;
+  padding: 6px 10px;
+  font-size: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+select:hover,
+select:focus {
+  border-color: #66b2ff;
+  box-shadow: 0 0 5px rgba(102, 178, 255, 0.6);
+  outline: none;
+}
+
+select option {
+  padding: 6px 10px;
+  font-size: 12px;
+  background-color: #fff;
+  color: #333;
+}
+
+select option:checked {
+  background-color: #007BFF;
+  color: #fff;
+}
+
+select option:hover {
+  background-color: #eef7ff;
+}
+
+/* Input Field */
+input[type="text"] {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 210px;
+  padding: 6px 8px;
+  font-size: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+
+input[type="text"]:hover,
+input[type="text"]:focus {
+  border-color: #66b2ff;
+  box-shadow: 0 0 5px rgba(102, 178, 255, 0.6);
+  outline: none;
+}
+
+input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-right: 0;
+  border: 2px solid #66b2ff;
+  border-radius: 3px;
+  background-color: white;
+  cursor: pointer;
+  position: relative;
+  outline: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Checked state with "X" */
+input[type="checkbox"]:checked {
+  background-color: #ffcccc;
+  border-color: #ffcccc;
+}
+
+input[type="checkbox"]:hover {
+  background-color: #ffcccc;
+  border-color: #ffcccc;
+}
+
+input[type="checkbox"]:checked:hover {
+  color: #fc9d9d;
+  border-color: #fc9d9d;
+}
+
+input[type="checkbox"]:checked:after {
+  content: "X";
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/*input[type="checkbox"]:not(:checked) {*/
+/*  width: 30px;*/
+/*}*/
+
+.horizontal-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+.horizontal-list li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-width: 5px;
+  max-width: 100%;
+  width: auto;
+  gap: 3px;
+  margin: 3px;
+  padding: 16px;
+  background-color: #EEF7FF;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  min-height: 30px;
+  font-size: 12px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.horizontal-list li:hover {
+  background-color: #fff;
+  transform: translateY(-3px);
+}
+
+.sentence {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #333;
+  margin: 15px;
+  padding: 12px;
+  background-color: #eef7ff;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border: 0.5px solid black;
+}
+
+.flex-container {
+  display: flex;
+  position: relative;
+  align-items: center;
+  padding: 6px;
+}
+
+.flex-container-outer {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.revert-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  background-color: transparent;
+  background-image: url('../../../assets/images/revert.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.revert-button:hover {
+  background-image: url('../../../assets/images/revert-blue.png');
+  transform: scale(1.1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.live-preview {
+  font-size: 14px;
+}
+
+.close-button {
+  position: relative;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: transparent;
+  border: none;
+}
+
+.close-button-outer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: transparent;
+  border: none;
+  max-width: calc(100% - 4px);
+  max-height: calc(100% - 4px);
+
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  position: relative;
+}
+
+.buttonAdd {
+  position: absolute;
+  right: 10px;
+}
+
+.preview {
+  color: rgba(11, 107, 203, 1);
+  padding: 5px;
+  border-radius: 3px;
+  transition: background-color 0.3s ease;
+}
+
+textarea {
+  resize: none;
+  overflow: hidden;
+  min-width: 100px;
+  max-width: 430px;
+  font-family: Arial;
+  font-size: 12px;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.hidden-text {
+  visibility: hidden;
+  white-space: pre;
+  position: absolute;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.text-area-wrapper {
+  position: relative;
+}
+
+p {
+  font-size: 14px;
+}
+
+.left-text {
+  text-align: left;
+}
+
+

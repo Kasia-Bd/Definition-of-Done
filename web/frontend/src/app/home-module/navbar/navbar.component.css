@@ -1,0 +1,135 @@
+.navbar {
+  display: flex;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  gap: 10px;
+  padding: 10px;
+  background: transparent;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav-button {
+  background: #EEF7FF;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  font-size: 16px;
+  color: black;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.nav-button:hover {
+  transform: scale(1.05);
+}
+
+.nav-button.active {
+  background-color: #7AB2B2;
+  color: black;
+  box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+
+.dropdown-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-container {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(220, 235, 235, 0.8);
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 15px;
+  min-width: 220px;
+  z-index: 9999;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  overflow-y: auto;
+}
+
+.dropdown-ul {
+  overflow-y: auto;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  display: block;
+  margin-left: auto;
+  color: black;
+}
+
+.dropdown ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dropdown ul li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  font-size: 16px;
+  font-weight: normal;
+}
+
+.dropdown input[type="checkbox"] {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #5a5a5a;
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+}
+
+.dropdown input[type="checkbox"]:checked {
+  background-color: #4CAF50;
+  border-color: #4CAF50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dropdown input[type="checkbox"]:checked::after {
+  content: "✔";
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  display: block;
+  text-align: center;
+  line-height: 18px;
+}
+
+.navbar-logo {
+  display: flex;
+  position: absolute;
+  top: 10px;
+  left: 100px;
+  gap: 10px;
+  height: 45px;
+  background: #abd9e5;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  padding: 10px 12px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+
+}

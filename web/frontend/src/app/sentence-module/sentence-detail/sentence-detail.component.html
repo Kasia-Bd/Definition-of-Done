@@ -1,0 +1,298 @@
+<div class="sentence">
+  <h3 class="left-text">Template ID: {{ sentence?.sentenceId }}</h3>
+<!--  <p>{{ sentence?.content }}</p>-->
+  <p class="left-text">Edit:</p>
+
+  <ul class="horizontal-list">
+    <li *ngFor="let item of editedParts">
+    <label>
+        <!--  if the part is not optional and is not nested  -->
+        <div class="text-area-wrapper" *ngIf="item.options.length === 0 && !item.isOptional && item.type === 'core' && item.bracketType !== '>' ">
+<!--          {{ item.text }}-->
+          <span #hiddenText class="hidden-text">{{ item.text }}</span>
+          <textarea  #textArea (ngModelChange)="adjustWidth()" [placeholder]="item.text" [(ngModel)]="item.text"></textarea>
+        </div>
+
+        <!-- if the part can be typed in  -->
+        <div *ngIf="item.bracketType === '>' && item.type !== 'all_options'">
+          <input type="text" [placeholder]="item.text" [(ngModel)]="item.inputText">
+        </div>
+
+        <!-- if the part has checkbox for optional and is nested-->
+        <div *ngIf="item.options.length === 0 && item.isOptional && item.type === 'core'" class="flex-container-outer">
+
+          <div *ngIf="item.included && item.partsNested.length === 0">
+<!--            {{ item.text }}-->
+            <input type="text" [placeholder]="item.text" [(ngModel)]="item.text">
+          </div>
+
+          <div *ngIf="item.bracketType === '>'">
+            <input type="text" [placeholder]="item.text" [(ngModel)]="item.inputText"/>
+          </div>
+
+          <div *ngIf="item.included && item.partsNested.length > 0">
+            <div *ngFor="let pn of item.partsNested">
+
+
+              <div *ngIf="pn.bracketType === 'C'">
+                {{ pn.text }}
+              </div>
+
+              <div *ngIf="pn.bracketType === '>'">
+                <input type="text" [placeholder]="pn.text" [(ngModel)]="pn.inputText"/>
+              </div>
+
+              <!-- bracket single select -->
+              <div class="select-wrapper" *ngIf="pn.type === 'all_options' && (pn.bracketType === ')' || pn.bracketType === ']') ">
+                <select (change)="logMessage('Event Triggered 1'); onXOptionSelected(item, pn, $event, 'singleBracket')">
+                  <option *ngFor="let o of pn.options" [ngValue]="o">{{ replaceTextOption(o.text)  }}</option>
+                </select>
+              </div>
+
+              <!-- bracket multiple select-->
+              <div class="select-wrapper" *ngIf="pn.type === 'all_options' && pn.bracketType === '}'">
+                <select (change)="onXOptionSelected(item, pn, $event, 'multipleBracket')">
+                  <option *ngFor="let o of pn.leftOptions" [ngValue]="o">{{ replaceTextOption(o.text) }}</option>
+                </select>
+              </div>
+
+              <div *ngFor="let oSelected of pn.selectedOptions">
+                {{ oSelected.text }}
+              </div>
+
+            </div>
+          </div>
+          <div class="close-button-outer">
+            <input type="checkbox" [(ngModel)]="item.included">
+          </div>
+
+        </div>
+
+        <!-- if the part is Optional and is nested -->
+        <div *ngIf="item.options.length === 0 && item.isOptional && item.type === 'nested'" class="flex-container-outer">
+
+          <div *ngIf="item.included && item.partsNested.length === 0">
+            {{ item.text }}
+          </div>
+
+          <!--  input text -->
+          <div *ngIf="item.bracketType === '>'">
+            <input type="text" [placeholder]="item.text" [(ngModel)]="item.inputText"/>
+          </div>
+
+
+          <div *ngIf="item.included && item.partsNested.length > 0" class="flex-container">
+            <div *ngFor="let pn of item.partsNested" class="flex-container">
+
+              <div *ngIf="pn.bracketType === 'C'">
+                {{ pn.text }}
+              </div>
+
+              <!--  input text -->
+              <div *ngIf="pn.bracketType === '>'">
+                <input type="text" [placeholder]="pn.text" [(ngModel)]="pn.inputText"/>
+              </div>
+
+              <!-- bracket single select -->
+              <div class="select-wrapper" *ngIf="pn.type === 'all_options' && pn.bracketType === ')'">
+                <select (change)="logMessage('Event Triggered 2'); onSubOptionSelected(item, pn, $event, 'singleBracket')">
+                  <option *ngFor="let o of pn.options" [ngValue]="o">
+                    {{ replaceTextOption(o.text) }}
+                  </option>
+                </select>
+              </div>
+
+              <!--  bracket multiple select  -->
+              <div class="select-wrapper flex-container" *ngIf="pn.type === 'all_options' && pn.bracketType === '}'">
+                <select (change)="onSubOptionSelected(item, pn, $event, 'multipleBracket')">
+                  <option *ngFor="let o of pn.leftOptions" [ngValue]="o">
+                    {{ replaceTextOption(o.text) }}
+                  </option>
+                </select>
+              </div>
+
+              <div *ngFor="let oSelected of pn.selectedOptions" class="flex-container">
+
+                <div *ngIf="oSelected.included && oSelected.partsNested.length === 1 && oSelected.partsNested[0].type === 'core'">
+                  {{ oSelected.text }}
+                </div>
+                <input *ngIf="oSelected.included && oSelected.text[0] === '<'" type="text" [placeholder]="oSelected.text.slice(1, -1)" [(ngModel)]="oSelected.inputText"/>
+                <div *ngIf="oSelected.included && oSelected.partsNested.length > 1" class="flex-container">
+                  <div *ngFor="let partOfoSelected of oSelected.partsNested" class="flex-container">
+
+                    <div *ngIf="partOfoSelected.type === 'core'">
+                      {{ partOfoSelected.text }}
+                    </div>
+                    <div *ngIf="partOfoSelected.text[0] === '['" class="flex-container select-wrapper">
+                      <select>
+                        <option *ngFor="let option of getOptions(null, partOfoSelected.text, '|')">
+                          {{ replaceTextOption(option) }}
+                        </option>
+                      </select>
+                    </div>
+                    <div class="close-button">
+                      <input type="checkbox" *ngIf="partOfoSelected.text[0] === '['" [(ngModel)]="partOfoSelected.included" />
+                    </div>
+                    </div>
+                </div>
+                <div class="close-button">
+                  <input type="checkbox" [(ngModel)]="oSelected.included"/>
+                </div>
+              </div>
+
+              <button *ngIf="pn.selectedOptions.length > 0" class="revert-button" (click)="onRevertButtonSecondLevel(item, pn)"></button>
+
+              <div *ngIf="pn.bracketType !== '}' && checkIsNested(pn.text) && pn.selectedOption && !item.reverted" class="flex-container">
+                  <div *ngFor="let o2 of pn.selectedOption.partsNested" class="flex-container">
+
+                    <div *ngIf="o2.type === 'core'">
+                      {{ o2.text }}
+                    </div>
+
+                    <!--  input text   -->
+                    <div *ngIf="o2.bracketType === '>'">
+                        <input type="text" [placeholder]="o2.text" [(ngModel)]="o2.inputText"/>
+                    </div>
+
+                    <!--  bracket single select  -->
+                    <div class="select-wrapper" *ngIf="o2.type === 'all_options' && o2.bracketType === ')'">
+                      <select (change)="logMessage('Event Triggered 3'); ">
+                        <option *ngFor="let o3 of o2.options">
+                          {{ replaceTextOption(o3.text) }}
+                        </option>
+                      </select>
+                    </div>
+
+                    <!--  bracket multiple select  -->
+                    <div class="select-wrapper" *ngIf="o2.type === 'all_options' && o2.bracketType === '}'">
+                      <select #selectElement (change)="onMultipleItem3OptionSelected(item, pn, o2, $event)">
+                        <option *ngFor="let o3 of o2.leftOptions" [ngValue]="o3">
+                          {{ replaceTextOption(o3.text) }}
+                        </option>
+                      </select>
+                    </div>
+
+                    <div *ngFor="let o3 of o2.selectedOptions" class="flex-container">
+                      <div *ngIf="o3.included && o3.text[0] !== '<'">
+                        {{ o3.text }}
+                      </div>
+                      <input *ngIf="o3.included && o3.text[0] === '<'" type="text" [placeholder]="o3.text.slice(1, -1)" [(ngModel)]="o3.inputText"/>
+                      <div class="close-button">
+                        <input type="checkbox" [(ngModel)]="o3.included"/>
+                      </div>
+                    </div>
+
+                  </div>
+
+                <button class="revert-button" (click)="onRevertButton(item)"></button>
+              </div>
+
+            </div>
+          </div>
+          <div class="close-button-outer">
+            <input type="checkbox" [(ngModel)]="item.included"/>
+          </div>
+
+        </div>
+
+        <!-- If the item is Optional and has options -->
+        <div *ngIf="item.options && item.options.length > 0" class="flex-container-outer">
+
+
+          <!--  bracket single select  -->
+          <div *ngIf="item.included && (item.bracketType === ')' || item.bracketType === ']' || item.bracketType === '>') " class=" select-wrapper flex-container">
+            <select (change)="logMessage('Event Triggered 4'); onOptionSelected(item, $event)" *ngIf="item.options.length > 1 && item.reverted === true ">
+              <option *ngFor="let option of item.options; trackBy: trackByOption" [ngValue]="option">
+                {{ replaceTextOption(option.text) }}
+              </option>
+            </select>
+
+            <div *ngIf="item.selectedOption && item.selectedOption.partsNested[0].bracketType === '>' && item.reverted === false" class="flex-container">
+              <input type="text" [placeholder]="item.selectedOption.text" [(ngModel)]="item.inputText"/>
+              <button class="revert-button" (click)="onRevertButton(item)"></button>
+            </div>
+
+            <div *ngIf="item.selectedOption && item.selectedOption.partsNested.length > 1 && item.reverted === false" class="flex-container">
+              <div *ngFor="let item2 of item.selectedOption.partsNested" class="flex-container">
+                <div *ngIf="item2.text[item2.text.length - 1] === ']' && item2.included">
+                  {{ item2.text.substring(1 , item2.text.length - 1) }}
+                </div>
+                <div *ngIf="item2.type === 'core'">
+                  {{ item2.text }}
+                </div>
+                <div class="close-button">
+                  <input *ngIf="item2.text[item2.text.length - 1] === ']'" type="checkbox" [(ngModel)]="item2.included" (change)="onCheckboxChange(item2)" />
+                </div>
+              </div>
+              <button class="revert-button" (click)="onRevertButton(item)"></button>
+            </div>
+
+            <div *ngIf="item.options.length === 1 " class="flex-container">
+              <input *ngIf="item.options[0].bracketType === '>'" type="text" [placeholder]="item.options[0].text" [(ngModel)]="item.options[0].inputText"/>
+              <button class="revert-button" (click)="onRevertButton(item)"></button>
+            </div>
+
+          </div>
+
+          <!--  bracket multiple select -->
+          <div class="select-wrapper flex-container" *ngIf="item.included && item.bracketType === '}'">
+            <select (change)="onMultipleItemOptionSelected(item, $event)">
+              <option *ngFor="let option of item.leftOptions" [ngValue]="option">{{ replaceTextOption(option.text) }}</option>
+            </select>
+          </div>
+
+          <div *ngFor="let oSelected of item.selectedOptions" class="flex-container">
+
+            <div *ngIf="oSelected.included && oSelected.partsNested.length === 1 && oSelected.partsNested[0].type === 'core'">
+              {{ oSelected.text }}
+            </div>
+            <input *ngIf="oSelected.included && oSelected.text[0] === '<'" type="text" [placeholder]="oSelected.text.slice(1, -1)" [(ngModel)]="oSelected.inputText"/>
+
+            <div *ngIf="oSelected.included && oSelected.partsNested.length > 1" class="flex-container">
+              <div *ngFor="let partOSelected of oSelected.partsNested" class="flex-container">
+                  <div *ngIf="partOSelected.text[0] === '[' && partOSelected.included" class="flex-container">
+                    <div *ngFor="let element of parseText(partOSelected.text)" class="flex-container">
+                      <input *ngIf="element[0] === '<'" type="text" [placeholder]="element.slice(1, -1)"/>
+                      <div *ngIf="isLetter(element[0])">
+                        {{ element }}
+                      </div>
+                    </div>
+                  </div>
+                  <div *ngIf="partOSelected.type === 'core'">
+                    {{ partOSelected.text }}
+                  </div>
+                  <div class="close-button">
+                    <input *ngIf="partOSelected.text[0] === '['" type="checkbox" [(ngModel)]="partOSelected.included" />
+                  </div>
+              </div>
+            </div>
+            ,
+            <div class="close-button">
+              <input type="checkbox" [(ngModel)]="oSelected.included"/>
+            </div>
+          </div>
+
+          <button *ngIf="item.selectedOptions.length > 0" class="revert-button" (click)="onRevertMultipleButton(item)"></button>
+          <div class="close-button-outer">
+            <input *ngIf="item.isOptional" type="checkbox" [(ngModel)]="item.included" />
+          </div>
+        </div>
+
+      </label>
+    </li>
+  </ul>
+
+  <div class="live-preview">
+    <div class="preview-header">
+      <p>Preview:</p>
+      <button *ngIf="!isUpdateMode" class="button buttonAdd" type="button" (click)="addSentenceToProject()">
+      </button>
+      <button *ngIf="isUpdateMode" class="button buttonSave" type="button" (click)="updateSentence()">
+      </button>
+    </div>
+    <div class="preview left-text">
+      {{ previewSentence }}
+    </div>
+  </div>
+
+</div>
